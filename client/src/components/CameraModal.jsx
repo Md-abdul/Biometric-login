@@ -284,8 +284,8 @@ export default function CameraModal({
       subtitle: targetEmployee 
         ? `Align face inside circle to register ${targetEmployee.name} (${targetEmployee.employeeCode})`
         : 'Center face in the circle guide to enroll',
-      accentColor: 'text-blue-600',
-      badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+      accentColor: 'text-blue-400',
+      badgeBg: 'bg-blue-500/10 text-blue-300 border-blue-500/30',
       circleBorder: 'border-blue-500',
       icon: ScanFace,
     },
@@ -293,8 +293,8 @@ export default function CameraModal({
       title: 'Automatic Punch In',
       badge: 'Auto Face Scan Active',
       subtitle: 'Stand naturally. As soon as your face is inside the circle, it automatically logs Punch In.',
-      accentColor: 'text-emerald-600',
-      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      accentColor: 'text-emerald-400',
+      badgeBg: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
       circleBorder: 'border-emerald-500',
       icon: CheckCircle2,
     },
@@ -302,8 +302,8 @@ export default function CameraModal({
       title: 'Automatic Punch Out',
       badge: 'Auto Face Scan Active',
       subtitle: 'Stand naturally. As soon as your face is inside the circle, it automatically logs Punch Out.',
-      accentColor: 'text-purple-600',
-      badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+      accentColor: 'text-purple-400',
+      badgeBg: 'bg-purple-500/10 text-purple-300 border-purple-500/30',
       circleBorder: 'border-purple-500',
       icon: Clock,
     },
@@ -313,25 +313,25 @@ export default function CameraModal({
   const ModeIcon = currentMeta.icon;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl shadow-black/60 overflow-hidden flex flex-col max-h-[92vh]">
         
-        {/* Header (Clean Light Theme) */}
-        <div className="px-6 py-4.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        {/* Header (Dark Theme) */}
+        <div className="px-6 py-4.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
           <div className="flex items-center space-x-3.5">
-            <div className={`p-2.5 rounded-2xl bg-white shadow-sm border border-slate-200 ${currentMeta.accentColor}`}>
+            <div className={`p-2.5 rounded-2xl bg-slate-800 shadow-sm border border-slate-700 ${currentMeta.accentColor}`}>
               <ModeIcon className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h3 className="text-lg font-bold text-slate-900 tracking-tight">
+                <h3 className="text-lg font-bold text-white tracking-tight">
                   {currentMeta.title}
                 </h3>
                 <span className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${currentMeta.badgeBg}`}>
                   {currentMeta.badge}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 {currentMeta.subtitle}
               </p>
             </div>
@@ -339,7 +339,7 @@ export default function CameraModal({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer border border-slate-700"
           >
             <X className="w-5 h-5" />
           </button>
@@ -350,54 +350,54 @@ export default function CameraModal({
           
           {/* SUCCESS RESULT CARD */}
           {scanResult ? (
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-emerald-50/60 to-white border border-emerald-200 text-center space-y-4 shadow-sm animate-fadeIn">
-              <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shadow-inner">
-                <CheckCircle2 className="w-9 h-9 text-emerald-600 animate-bounce" />
+            <div className="p-6 rounded-2xl bg-gradient-to-b from-emerald-950/40 to-slate-900 border border-emerald-500/30 text-center space-y-4 shadow-lg shadow-emerald-950/20 animate-fadeIn">
+              <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shadow-inner">
+                <CheckCircle2 className="w-9 h-9 text-emerald-400 animate-bounce" />
               </div>
 
               <div>
-                <span className="text-xs uppercase font-mono tracking-widest text-emerald-700 font-bold">
+                <span className="text-xs uppercase font-mono tracking-widest text-emerald-400 font-bold">
                   {mode === 'REGISTER' 
                     ? 'Registration Completed' 
                     : mode === 'PUNCH_IN' 
                     ? 'Punched In Successfully' 
                     : 'Punched Out Successfully'}
                 </span>
-                <h4 className="text-2xl font-bold text-slate-900 mt-1">
+                <h4 className="text-2xl font-bold text-white mt-1">
                   {scanResult.employee?.name || scanResult.employeeName || targetEmployee?.name}
                 </h4>
-                <p className="text-sm text-slate-600 font-medium mt-1">
+                <p className="text-sm text-slate-300 font-medium mt-1">
                   {scanResult.message}
                 </p>
               </div>
 
               {/* Photo Snapshot */}
               {capturedSnapshot && (
-                <div className="w-24 h-24 mx-auto rounded-2xl overflow-hidden border-2 border-emerald-500 shadow-md">
+                <div className="w-24 h-24 mx-auto rounded-2xl overflow-hidden border-2 border-emerald-500 shadow-md shadow-emerald-950/40">
                   <img src={capturedSnapshot} alt="Snapshot" className="w-full h-full object-cover" />
                 </div>
               )}
 
               {/* Details Metrics Card */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-left">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-800/60 border border-slate-700/80 text-left">
                 <div>
-                  <span className="text-[11px] text-slate-500 font-medium">Employee Code</span>
-                  <div className="text-sm font-bold text-slate-900 font-mono">
+                  <span className="text-[11px] text-slate-400 font-medium">Employee Code</span>
+                  <div className="text-sm font-bold text-white font-mono">
                     {scanResult.employee?.employeeCode || scanResult.employeeCode || targetEmployee?.employeeCode}
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-slate-500 font-medium">Department</span>
-                  <div className="text-sm font-semibold text-slate-800">
+                  <span className="text-[11px] text-slate-400 font-medium">Department</span>
+                  <div className="text-sm font-semibold text-slate-100">
                     {scanResult.employee?.department || targetEmployee?.department || 'Operations'}
                   </div>
                 </div>
 
                 {mode === 'PUNCH_IN' && (
                   <div>
-                    <span className="text-[11px] text-slate-500 font-medium">Punch In Time</span>
-                    <div className="text-sm font-bold text-emerald-600 font-mono">
+                    <span className="text-[11px] text-slate-400 font-medium">Punch In Time</span>
+                    <div className="text-sm font-bold text-emerald-400 font-mono">
                       {scanResult.formattedTime || 'Logged'}
                     </div>
                   </div>
@@ -405,8 +405,8 @@ export default function CameraModal({
 
                 {mode === 'PUNCH_OUT' && (
                   <div>
-                    <span className="text-[11px] text-slate-500 font-medium">Total Work Duration</span>
-                    <div className="text-sm font-bold text-purple-600 font-mono">
+                    <span className="text-[11px] text-slate-400 font-medium">Total Work Duration</span>
+                    <div className="text-sm font-bold text-purple-400 font-mono">
                       {scanResult.totalWorkFormatted || 'Completed'}
                     </div>
                   </div>
@@ -414,8 +414,8 @@ export default function CameraModal({
 
                 {mode === 'REGISTER' && (
                   <div>
-                    <span className="text-[11px] text-slate-500 font-medium">Biometric Quality</span>
-                    <div className="text-sm font-bold text-blue-600 font-mono">
+                    <span className="text-[11px] text-slate-400 font-medium">Biometric Quality</span>
+                    <div className="text-sm font-bold text-blue-400 font-mono">
                       {Math.round((scanResult.detScore || 0.95) * 100)}%
                     </div>
                   </div>
@@ -423,8 +423,8 @@ export default function CameraModal({
 
                 {scanResult.confidencePercent && (
                   <div>
-                    <span className="text-[11px] text-slate-500 font-medium">Match Confidence</span>
-                    <div className="text-sm font-bold text-teal-600 font-mono">
+                    <span className="text-[11px] text-slate-400 font-medium">Match Confidence</span>
+                    <div className="text-sm font-bold text-teal-400 font-mono">
                       {scanResult.confidencePercent}%
                     </div>
                   </div>
@@ -434,7 +434,7 @@ export default function CameraModal({
               <div className="pt-2 flex justify-center">
                 <button
                   onClick={onClose}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md shadow-emerald-600/25 transition-all cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md shadow-emerald-900/40 transition-all cursor-pointer"
                 >
                   Done & Continue
                 </button>
@@ -444,10 +444,10 @@ export default function CameraModal({
             <>
               {/* Alert / Error Banner */}
               {errorMessage && (
-                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-start space-x-3 text-sm animate-shake">
-                  <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-start space-x-3 text-sm animate-shake">
+                  <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <strong className="font-semibold block">Attendance Alert</strong>
+                    <strong className="font-semibold block text-rose-200">Attendance Alert</strong>
                     <span>{errorMessage}</span>
                   </div>
                   {/* Option to retry auto-scan if stopped */}
@@ -457,7 +457,7 @@ export default function CameraModal({
                         setErrorMessage(null);
                         setScanStatusText('Looking for face...');
                       }}
-                      className="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-semibold cursor-pointer shrink-0"
+                      className="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer shrink-0 border border-rose-500/30"
                     >
                       Retry
                     </button>
@@ -467,11 +467,11 @@ export default function CameraModal({
 
               {/* Camera Error Alert */}
               {cameraError && (
-                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between">
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-between">
                   <span>{cameraError}</span>
                   <button
                     onClick={startCamera}
-                    className="ml-2 px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-900 font-semibold cursor-pointer shrink-0"
+                    className="ml-2 px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-semibold cursor-pointer shrink-0 border border-amber-500/30"
                   >
                     Retry Camera
                   </button>
@@ -479,7 +479,7 @@ export default function CameraModal({
               )}
 
               {/* Viewfinder Video Area */}
-              <div className="relative w-full aspect-[4/3] bg-slate-950 rounded-2xl overflow-hidden border border-slate-200 shadow-inner flex items-center justify-center">
+              <div className="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden border border-slate-800 shadow-inner flex items-center justify-center">
                 
                 {/* Live Video */}
                 <video
@@ -492,8 +492,8 @@ export default function CameraModal({
 
                 {/* Placeholder when camera not active */}
                 {!cameraActive && (
-                  <div className="flex flex-col items-center justify-center p-6 text-slate-400 space-y-3 text-center">
-                    <Camera className="w-12 h-12 text-slate-500 animate-pulse" />
+                  <div className="flex flex-col items-center justify-center p-6 text-slate-500 space-y-3 text-center">
+                    <Camera className="w-12 h-12 text-slate-600 animate-pulse" />
                     <div>
                       <p className="font-medium text-slate-300">Camera Initializing...</p>
                       <p className="text-xs text-slate-500 mt-1">
@@ -508,7 +508,7 @@ export default function CameraModal({
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
                     
                     {/* Semi-transparent outer mask */}
-                    <div className="absolute inset-0 bg-slate-950/20" />
+                    <div className="absolute inset-0 bg-black/30" />
 
                     {/* TARGET CIRCLE / OVAL GUIDE */}
                     <div className={`relative w-60 h-72 rounded-[50%] border-4 ${
@@ -535,7 +535,7 @@ export default function CameraModal({
                       <div className="w-3.5 h-3.5 border-b-2 border-r-2 border-white absolute bottom-3 right-4" />
 
                       {/* Status pill under circle */}
-                      <div className="absolute -bottom-10 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 text-xs font-semibold text-white tracking-wide shadow-lg flex items-center space-x-2">
+                      <div className="absolute -bottom-10 px-4 py-1.5 rounded-full bg-slate-950/90 border border-slate-700 text-xs font-semibold text-white tracking-wide shadow-lg flex items-center space-x-2">
                         <span className={`w-2 h-2 rounded-full ${
                           mode === 'PUNCH_IN' ? 'bg-emerald-400' : mode === 'PUNCH_OUT' ? 'bg-purple-400' : 'bg-blue-400'
                         } animate-ping`} />
@@ -562,9 +562,9 @@ export default function CameraModal({
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={processing}
-                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 transition-colors cursor-pointer border border-slate-200"
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 flex items-center justify-center space-x-2 transition-colors cursor-pointer border border-slate-700"
                   >
-                    <Upload className="w-3.5 h-3.5 text-slate-500" />
+                    <Upload className="w-3.5 h-3.5 text-slate-400" />
                     <span>Upload Image Test</span>
                   </button>
                 </div>
@@ -575,7 +575,7 @@ export default function CameraModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors cursor-pointer border border-slate-700"
                     >
                       Cancel
                     </button>
@@ -583,7 +583,7 @@ export default function CameraModal({
                       type="button"
                       onClick={handleRegisterCapture}
                       disabled={processing || !cameraActive}
-                      className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-500/30 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                      className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-900/40 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-40"
                     >
                       <Camera className="w-4 h-4" />
                       <span>{processing ? 'Processing...' : 'Capture & Register Face'}</span>
@@ -591,14 +591,14 @@ export default function CameraModal({
                   </div>
                 ) : (
                   <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">
-                    <span className="text-xs text-slate-500 font-medium flex items-center space-x-1.5">
-                      <Eye className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="text-xs text-slate-400 font-medium flex items-center space-x-1.5">
+                      <Eye className="w-3.5 h-3.5 text-slate-500" />
                       <span>Auto-detecting face in circle...</span>
                     </span>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer border border-slate-200"
+                      className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors cursor-pointer border border-slate-700"
                     >
                       Close
                     </button>
