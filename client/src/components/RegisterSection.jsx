@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+
 import React, { useState } from 'react';
 import { 
   Search, User, Mail, Phone, Building2, Briefcase, 

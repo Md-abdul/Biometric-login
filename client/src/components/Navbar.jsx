@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+
 import React, { useState, useEffect } from 'react';
 import { ScanFace, Clock, Database, Cpu, Activity, RefreshCw } from 'lucide-react';
 

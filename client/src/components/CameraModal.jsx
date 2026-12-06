@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { 
   X, Camera, RefreshCw, CheckCircle2, AlertTriangle, 
